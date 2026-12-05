@@ -9,18 +9,21 @@ const port = 5000;
 
 app.use(express.json());
 app.use(cors());
+// vercel server - https://fixmate-server-one.vercel.app/
+// vercel client - https://fixmate-client-gilt.vercel.app/
 
-// BetterAuth JWKS দিয়ে JWT verify হবে
-// BetterAuth Frontend URL
-const BETTER_AUTH_URL = process.env.BETTER_AUTH_URL;
 
-if (!BETTER_AUTH_URL) {
-  throw new Error("BETTER_AUTH_URL is missing in environment variables");
+
+// BetterAuth client URL environment variable থেকে নেওয়া
+const CLIENT_URL = process.env.CLIENT_URL;
+
+if (!CLIENT_URL) {
+  throw new Error("CLIENT_URL is missing in environment variables");
 }
 
-// BetterAuth JWKS দিয়ে JWT verify হবে
+// BetterAuth JWT public key
 const JWKS = createRemoteJWKSet(
-  new URL("/api/auth/jwks", BETTER_AUTH_URL)
+  new URL("/api/auth/jwks", CLIENT_URL)
 );
 // =====================================
 // 1. DATABASE CONNECTION
