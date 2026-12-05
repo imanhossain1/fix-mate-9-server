@@ -11,10 +11,17 @@ app.use(express.json());
 app.use(cors());
 
 // BetterAuth JWKS দিয়ে JWT verify হবে
-const JWKS = createRemoteJWKSet(
-    new URL(`${process.env.BETTER_AUTH_URL}/api/auth/jwks`)
-);
+// BetterAuth Frontend URL
+const BETTER_AUTH_URL = process.env.BETTER_AUTH_URL;
 
+if (!BETTER_AUTH_URL) {
+  throw new Error("BETTER_AUTH_URL is missing in environment variables");
+}
+
+// BetterAuth JWKS দিয়ে JWT verify হবে
+const JWKS = createRemoteJWKSet(
+  new URL("/api/auth/jwks", BETTER_AUTH_URL)
+);
 // =====================================
 // 1. DATABASE CONNECTION
 // =====================================
@@ -955,3 +962,6 @@ app.patch("/users/profile", verifyToken, async (req, res) => {
 app.listen(port, () => {
     console.log(`FixMate Server running on port ${port}`);
 });
+
+export default app;
+
